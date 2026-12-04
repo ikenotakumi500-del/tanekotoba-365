@@ -1,0 +1,31 @@
+name: Daily model build
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/daily.yml'
+  schedule:
+    - cron: '23 19 * * *'
+concurrency:
+  group: tanekotoba-model-release
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  publish:
+    if: github.event.repository.private == false && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build Trainer.csproj -c Release
+      - run: python3 daily.py
