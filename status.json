@@ -1,15 +1,15 @@
 {
   "start": "2026-12-04",
-  "date": "2026-12-31",
-  "day": 28,
-  "runs": 28,
-  "tag": "study-2026-12-31",
-  "epochs": 112,
-  "examples": 1010,
+  "date": "2027-01-01",
+  "day": 29,
+  "runs": 29,
+  "tag": "study-2027-01-01",
+  "epochs": 116,
+  "examples": 1011,
   "corpus": 21240,
   "exact": 1,
   "tested": 12,
-  "bytes": 3471222,
-  "sha256": "cfa055009d2285636cd52575656ccd519e59b7fd4f87c7a9b45a0910cb21d6e4",
+  "bytes": 3483575,
+  "sha256": "edba59c6ecb44c40c382577943590e689f734214e2e8b74c87efba6502ab3bda",
   "dataset_revision": "f05b5816a8c1ce8c1f5ae3cd87ae5a7b6409fea5"
 }
